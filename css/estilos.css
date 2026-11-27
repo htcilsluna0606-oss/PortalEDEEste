@@ -1,0 +1,783 @@
+/* =========================================================
+   Portal de Indicadores Comerciales EDEEste
+   Hoja de estilos propia (Unidad 5)
+   Estilo institucional: azul marino, dorado, títulos con serifa
+   ========================================================= */
+
+/* ---------- 1. Colores y fuentes ---------- */
+:root {
+    --fondo: #f4f5f7;
+    --blanco: #ffffff;
+    --tinta: #0e1b2c;
+    --gris: #5f6b7a;
+    --linea: #e3e6eb;
+    --azul: #12355b;
+    --azul-oscuro: #0b2440;
+    --dorado: #b8912a;
+    --dorado-claro: #e6c76a;
+    /* un color por sección */
+    --s1: #b8912a;
+    --s2: #1f7a5c;
+    --s3: #2a5ca8;
+    --s4: #b2492f;
+    --serif: "Source Serif 4", Georgia, serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+body {
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--tinta);
+}
+
+.titulo-serif {
+    font-family: var(--serif);
+    font-weight: 600;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+}
+
+/* Texto pequeño en mayúsculas */
+.etiqueta {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    margin-bottom: 0.4rem;
+}
+
+.eyebrow-oscuro {
+    color: var(--dorado);
+}
+
+.lema {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--dorado-claro);
+}
+
+/* Línea dorada debajo de los títulos */
+.regla {
+    width: 56px;
+    height: 3px;
+    background-color: var(--dorado-claro);
+    margin: 16px 0 14px;
+}
+
+/* ---------- 2. Colores por sección ---------- */
+.texto-s1 { color: var(--s1) !important; }
+.texto-s2 { color: var(--s2) !important; }
+.texto-s3 { color: var(--s3) !important; }
+.texto-s4 { color: var(--s4) !important; }
+.bg-s1 { background-color: var(--s1) !important; }
+.bg-s2 { background-color: var(--s2) !important; }
+.bg-s3 { background-color: var(--s3) !important; }
+.bg-s4 { background-color: var(--s4) !important; }
+
+/* Cuadro con iniciales del informe, con el color de su sección */
+.mono-ini {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+.color-s1 { color: var(--s1); background-color: #f8f2e2; border-color: #ecdcae; }
+.color-s2 { color: var(--s2); background-color: #e6f2ed; border-color: #b9dccd; }
+.color-s3 { color: var(--s3); background-color: #e8eef8; border-color: #bfd0ec; }
+.color-s4 { color: var(--s4); background-color: #f7e9e5; border-color: #e9c3b8; }
+
+/* ---------- 3. Botones ---------- */
+.btn-azul {
+    background-color: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+}
+
+.btn-azul:hover,
+.btn-azul:focus {
+    background-color: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+    color: #fff;
+}
+
+.btn-dorado {
+    background-color: var(--dorado);
+    border-color: var(--dorado);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-dorado:hover,
+.btn-dorado:focus {
+    background-color: #a47f22;
+    border-color: #a47f22;
+    color: #fff;
+}
+
+.btn-borde-claro {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-borde-claro:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* ---------- 4. Barra superior ---------- */
+.barra-superior {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.1;
+    color: var(--azul);
+}
+
+.marca small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gris);
+}
+
+/* El logo tiene letras blancas: va dentro de una pastilla azul */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--azul-oscuro);
+    border-radius: 8px;
+    padding: 7px 12px;
+}
+
+.logo img {
+    height: 26px;
+    width: auto;
+}
+
+.barra-superior .nav-link {
+    font-weight: 600;
+    color: var(--gris);
+}
+
+.barra-superior .nav-link:hover,
+.barra-superior .nav-link.show {
+    color: var(--azul);
+}
+
+.btn-volver {
+    border: 1px solid var(--azul);
+    color: var(--azul);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-volver:hover {
+    background-color: var(--azul);
+    color: #fff;
+}
+
+.usuario {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--azul);
+    color: var(--dorado-claro);
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: var(--azul);
+    color: #fff;
+}
+
+.dropdown-item.active i {
+    color: #fff !important;
+}
+
+/* ---------- 5. Franja con foto (portada) ---------- */
+.portada {
+    position: relative;
+    background: var(--azul-oscuro) url("../img/fondo.jpg") center 45% / cover no-repeat;
+    color: #fff;
+}
+
+/* Capa oscura sobre la foto para que se lea el texto */
+.portada::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(11, 36, 64, 0.96) 0%, rgba(11, 36, 64, 0.85) 45%, rgba(11, 36, 64, 0.35) 100%);
+}
+
+.portada-contenido {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-top: 44px;
+    padding-bottom: 64px;
+}
+
+.portada-logo {
+    height: 56px;
+    margin-bottom: 18px;
+}
+
+.portada h1 {
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    margin: 0;
+}
+
+.portada .subtitulo {
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    color: var(--dorado-claro);
+    margin: 6px 0 0;
+}
+
+.portada-texto {
+    max-width: 58ch;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* En las páginas internas la franja lleva el color de la sección */
+.portada-seccion .portada-contenido {
+    padding-top: 30px;
+}
+
+.portada-s2::before { background: linear-gradient(90deg, rgba(11, 36, 64, 0.96), rgba(16, 70, 56, 0.8) 55%, rgba(31, 122, 92, 0.35)); }
+.portada-s3::before { background: linear-gradient(90deg, rgba(11, 36, 64, 0.96), rgba(22, 52, 102, 0.8) 55%, rgba(42, 92, 168, 0.35)); }
+.portada-s4::before { background: linear-gradient(90deg, rgba(11, 36, 64, 0.96), rgba(84, 38, 30, 0.8) 55%, rgba(178, 73, 47, 0.35)); }
+
+.migas .breadcrumb-item,
+.migas .breadcrumb-item a,
+.migas .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.migas .breadcrumb-item a:hover {
+    color: var(--dorado-claro);
+}
+
+.migas .breadcrumb-item.active {
+    color: #fff;
+}
+
+/* ---------- 6. Tira de cifras (se monta sobre la foto) ---------- */
+.cifras {
+    background-color: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    margin-top: -32px;
+    position: relative;
+    box-shadow: 0 10px 30px -18px rgba(14, 27, 44, 0.35);
+}
+
+.cifra {
+    padding: 18px 22px;
+    border-left: 1px solid var(--linea);
+}
+
+.cifra:first-child {
+    border-left: 0;
+}
+
+.cifra span {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.cifra b {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.9rem;
+    color: var(--azul);
+}
+
+/* ---------- 7. Títulos de bloque ---------- */
+.titulo-bloque {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 2px solid var(--azul);
+    padding-bottom: 8px;
+    margin: 44px 0 18px;
+}
+
+.titulo-bloque h2 {
+    font-size: 1.45rem;
+    color: var(--azul);
+    margin: 0;
+}
+
+.titulo-bloque small {
+    margin-left: auto;
+    color: var(--gris);
+}
+
+/* ---------- 8. Accesos del menú principal ---------- */
+.acceso {
+    position: relative;
+    display: block;
+    height: 100%;
+    min-height: 290px;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    background: var(--azul-oscuro) url("../img/fondo.jpg") center / cover no-repeat;
+    border-bottom: 4px solid var(--dorado);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.acceso::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(11, 36, 64, 0.92), rgba(11, 36, 64, 0.78));
+    transition: opacity 0.25s;
+}
+
+.acceso-s2 { border-bottom-color: var(--s2); }
+.acceso-s3 { border-bottom-color: var(--s3); }
+.acceso-s4 { border-bottom-color: var(--s4); }
+.acceso-s2::before { background: linear-gradient(160deg, rgba(11, 36, 64, 0.94), rgba(20, 84, 64, 0.8)); }
+.acceso-s3::before { background: linear-gradient(160deg, rgba(11, 36, 64, 0.94), rgba(30, 68, 128, 0.8)); }
+.acceso-s4::before { background: linear-gradient(160deg, rgba(11, 36, 64, 0.94), rgba(120, 50, 34, 0.8)); }
+.acceso-consulta::before { background: linear-gradient(160deg, rgba(11, 36, 64, 0.95), rgba(60, 70, 84, 0.82)); }
+
+.acceso:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -18px rgba(14, 27, 44, 0.6);
+    color: #fff;
+}
+
+.acceso-contenido {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+}
+
+.acceso-icono {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--dorado-claro);
+    font-size: 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acceso-cuenta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+.acceso h3 {
+    font-size: 1.6rem;
+    margin: 18px 0 6px;
+}
+
+.acceso p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+}
+
+.acceso-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.acceso-lista li::before {
+    content: "— ";
+    color: var(--dorado-claro);
+}
+
+.acceso-entrar {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--dorado-claro);
+}
+
+.acceso:hover .acceso-entrar i {
+    margin-left: 4px;
+}
+
+/* ---------- 9. Indicadores clave ---------- */
+.indicador {
+    background-color: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    padding: 20px;
+    height: 100%;
+}
+
+.indicador b {
+    display: block;
+    font-size: 2rem;
+    color: var(--azul);
+    margin: 4px 0 12px;
+}
+
+.indicador .progress {
+    height: 6px;
+}
+
+.indicador small {
+    display: block;
+    margin-top: 10px;
+    color: var(--gris);
+}
+
+/* ---------- 10. Informes principales ---------- */
+.principal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 190px;
+    padding: 20px 18px 16px;
+    background-color: var(--blanco);
+    border: 1px solid var(--linea);
+    border-top: 3px solid var(--dorado);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--tinta);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -18px rgba(14, 27, 44, 0.45);
+    border-color: var(--azul);
+    border-top-color: var(--dorado);
+    color: var(--tinta);
+}
+
+.principal-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--azul);
+    color: var(--dorado-claro);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.principal h3 {
+    font-size: 1.1rem;
+    color: var(--azul);
+    margin: 0;
+}
+
+.principal .ir {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dorado);
+}
+
+/* ---------- 11. Listas (todos los informes, informes de una sección) ---------- */
+.lista {
+    background-color: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.fila,
+.informe {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-top: 1px solid #eef0f3;
+    text-decoration: none;
+    color: var(--tinta);
+    transition: background-color 0.15s;
+}
+
+.fila:first-child,
+.informe:first-child {
+    border-top: 0;
+}
+
+.fila:hover,
+.informe:hover {
+    background-color: #f8f6ef;
+    color: var(--tinta);
+}
+
+.fila b {
+    display: block;
+    font-weight: 600;
+}
+
+.fila small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+
+.fila .flecha {
+    color: var(--gris);
+    transition: transform 0.2s, color 0.2s;
+}
+
+.fila:hover .flecha {
+    color: var(--dorado);
+    transform: translateX(3px);
+}
+
+.estrella {
+    color: var(--dorado);
+}
+
+.informe {
+    padding: 18px 20px;
+}
+
+.informe h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--azul);
+    margin: 0 0 4px;
+}
+
+.informe p {
+    font-size: 0.92rem;
+    color: var(--gris);
+    margin: 0;
+}
+
+.badge-principal {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    background-color: #f8f2e2;
+    color: #8a6b1c;
+    border: 1px solid #ecdcae;
+    vertical-align: middle;
+}
+
+/* Buscador */
+.buscador {
+    position: relative;
+}
+
+.buscador i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gris);
+}
+
+.buscador input {
+    padding: 11px 14px 11px 40px;
+    border-color: var(--linea);
+}
+
+/* ---------- 12. Ventana de detalle ---------- */
+.encabezado-modal {
+    background: linear-gradient(90deg, var(--azul-oscuro), var(--azul));
+    color: #fff;
+    border-bottom: 3px solid var(--dorado);
+}
+
+.tabla-indicadores thead th {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+    border-bottom: 2px solid var(--azul);
+}
+
+/* ---------- 13. Formulario ---------- */
+.tarjeta-formulario {
+    background-color: var(--blanco);
+    border: 1px solid var(--linea);
+    border-top: 3px solid var(--dorado);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 44px;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 0.2rem rgba(184, 145, 42, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--azul);
+    border-color: var(--azul);
+}
+
+/* ---------- 14. Login ---------- */
+.login {
+    display: flex;
+    min-height: 100vh;
+}
+
+.login-foto {
+    flex: 1.2;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px;
+    background: var(--azul-oscuro) url("../img/fondo.jpg") center / cover no-repeat;
+}
+
+.login-foto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(11, 36, 64, 0.95), rgba(11, 36, 64, 0.6));
+}
+
+.login-foto > * {
+    position: relative;
+}
+
+.login-logo {
+    height: 60px;
+}
+
+.login-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background-color: var(--blanco);
+    border-top: 4px solid var(--dorado);
+}
+
+.login-caja {
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-caja h2 {
+    color: var(--azul);
+}
+
+.usuarios-prueba {
+    border-left: 3px solid var(--dorado);
+    background-color: var(--fondo);
+    padding: 10px 14px;
+    border-radius: 4px;
+}
+
+/* ---------- 15. Pie de página ---------- */
+.pie {
+    background-color: var(--azul-oscuro);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 26px 0;
+    margin-top: 56px;
+    border-top: 3px solid var(--dorado);
+}
+
+.pie-logo {
+    height: 28px;
+}
+
+/* ---------- 16. Botón "Volver arriba" ---------- */
+.btn-arriba {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    display: none;
+    z-index: 1000;
+}
+
+.btn-arriba.visible {
+    display: block;
+}
+
+/* ---------- 17. Pantallas pequeñas ---------- */
+@media (max-width: 767px) {
+    .cifra:nth-child(3) {
+        border-left: 0;
+    }
+
+    .cifra:nth-child(n+3) {
+        border-top: 1px solid var(--linea);
+    }
+
+    .portada-contenido {
+        padding-bottom: 56px;
+    }
+
+    .informe {
+        flex-wrap: wrap;
+    }
+}

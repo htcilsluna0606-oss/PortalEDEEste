@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobros y mora | Portal de Indicadores Comerciales EDEEste</title>
+    <!-- Bootstrap 5 (CSS) e iconos de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos propia (después de Bootstrap para personalizarlo) -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Revisa si hay una sesión iniciada -->
+    <script src="js/sesion.js"></script>
+</head>
+
+<body data-pagina="cobros">
+
+    <!-- Barra superior (componente Navbar de Bootstrap) -->
+    <nav class="navbar navbar-expand-md barra-superior sticky-top">
+        <div class="container">
+            <a class="navbar-brand marca" href="inicio.html">
+                <span class="logo"><img src="img/logo.png" alt="EDEEste"></span>
+                <span class="d-none d-sm-block">
+                    <b>Dirección Comercial</b>
+                    <small>Portal de Indicadores Comerciales</small>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-superior"
+                aria-controls="menu-superior" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-superior">
+                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                    <li class="nav-item">
+                        <a class="btn btn-volver" href="inicio.html"><i class="bi bi-grid-3x3-gap me-1"></i>Menú principal</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Secciones</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="bienvenida.html"><i class="bi bi-info-circle me-2"></i>Acerca del portal</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="resumen.html"><i class="bi bi-speedometer2 me-2 texto-s1"></i>Resumen</a></li>
+                            <li><a class="dropdown-item active" href="cobros.html"><i class="bi bi-cash-coin me-2 texto-s2"></i>Cobros y mora</a></li>
+                            <li><a class="dropdown-item" href="clientes.html"><i class="bi bi-people me-2 texto-s3"></i>Clientes y contratos</a></li>
+                            <li><a class="dropdown-item" href="operaciones.html"><i class="bi bi-lightning-charge me-2 texto-s4"></i>Operaciones</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="consulta.html"><i class="bi bi-chat-left-text me-2"></i>Consulta</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle usuario" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="avatar" id="usuario-iniciales">U</span><span id="usuario-nombre">Usuario</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-secondary" id="saludo"></span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="dropdown-item text-danger" type="button" id="btn-salir"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</button></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Franja con foto de la sección -->
+    <header class="portada portada-seccion portada-s2" style="background-position: center 55%;">
+        <div class="container portada-contenido">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb migas mb-3">
+                        <li class="breadcrumb-item"><a href="inicio.html"><i class="bi bi-grid-3x3-gap me-1"></i>Menú principal</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cobros y mora</li>
+                    </ol>
+                </nav>
+                <p class="eyebrow"><i class="bi bi-cash-coin me-1"></i>Sección 2 de 4 &middot; 6 informes</p>
+                <h1 class="titulo-serif">Cobros y mora</h1>
+                <div class="regla"></div>
+                <p class="portada-texto">Informes sobre la recaudación, la cobrabilidad y la recuperación de la deuda de los clientes.</p>
+            </div>
+            <a href="inicio.html" class="btn btn-borde-claro d-none d-md-inline-flex"><i class="bi bi-arrow-left me-2"></i>Volver al menú principal</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Cifras de la sección (datos ficticios) -->
+        <div class="cifras row row-cols-1 row-cols-md-3 g-0">
+            <div class="col cifra"><span>Cobros del mes</span><b>RD$ 2,850 MM</b></div>
+            <div class="col cifra"><span>Cobrabilidad</span><b>95.0%</b></div>
+            <div class="col cifra"><span>Mora recuperada</span><b>RD$ 180 MM</b></div>
+        </div>
+        <p class="small text-secondary text-end mt-2 mb-0">Datos ficticios con fines académicos</p>
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-8">
+                <div class="titulo-bloque mt-3">
+                    <h2 class="titulo-serif">Informes de la sección</h2>
+                    <small>6 informes</small>
+                </div>
+                <div class="lista">
+            <article class="informe">
+                <span class="mono-ini color-s2">TC</span>
+                <div class="flex-grow-1">
+                    <h3>Tablero de Cobros<span class="badge badge-principal ms-2"><i class="bi bi-star-fill me-1"></i>Principal</span></h3>
+                    <p>Muestra los cobros del mes por oficina comercial y canal de pago, comparados con la meta.</p>
+                </div>
+                <button type="button" class="btn btn-azul btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#detalle-0">
+                    Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </article>
+            <article class="informe">
+                <span class="mono-ini color-s2">CC</span>
+                <div class="flex-grow-1">
+                    <h3>Cobros Comparativo Mes-Año</h3>
+                    <p>Compara los cobros del mes actual con el mismo mes del año anterior para ver el crecimiento.</p>
+                </div>
+                <button type="button" class="btn btn-azul btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#detalle-1">
+                    Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </article>
+            <article class="informe">
+                <span class="mono-ini color-s2">CM</span>
+                <div class="flex-grow-1">
+                    <h3>Cobro de Mora por Rango de Facturas Vencidas</h3>
+                    <p>Mide cuánto se recupera de la deuda según la cantidad de facturas vencidas que tiene el cliente.</p>
+                </div>
+                <button type="button" class="btn btn-azul btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#detalle-2">
+                    Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </article>
+            <article class="informe">
+                <span class="mono-ini color-s2">EC</span>
+                <div class="flex-grow-1">
+                    <h3>Evolutivo Cobro de Mora por Rango</h3>
+                    <p>Muestra mes a mes la evolución de la recuperación de mora por rango de facturas vencidas.</p>
+                </div>
+                <button type="button" class="btn btn-azul btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#detalle-3">
+                    Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </article>
+            <article class="informe">
+                <span class="mono-ini color-s2">SG</span>
+                <div class="flex-grow-1">
+                    <h3>Seguimiento Gestión de Cobros Cartera</h3>
+                    <p>Da seguimiento a las acciones de cobro sobre la cartera: avisos, cortes y acuerdos de pago.</p>
+                </div>
+                <button type="button" class="btn btn-azul btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#detalle-4">
+                    Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </article>
+            <article class="informe">
+                <span class="mono-ini color-s2">MP</span>
+                <div class="flex-grow-1">
+                    <h3>Modelo Prepagos Facturados<span class="badge badge-principal ms-2"><i class="bi bi-star-fill me-1"></i>Principal</span></h3>
+                    <p>Analiza a los clientes con medidor prepago: sus recargas y la energía facturada.</p>
+                </div>
+                <button type="button" class="btn btn-azul btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#detalle-5">
+                    Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </article>
+                </div>
+            </div>
+            <aside class="col-lg-4">
+                <div class="titulo-bloque mt-3">
+                    <h2 class="titulo-serif">Otras secciones</h2>
+                </div>
+                <div class="lista mb-3">
+                    <a href="resumen.html" class="fila">
+                        <span class="mono-ini color-s1"><i class="bi bi-speedometer2"></i></span>
+                        <span class="flex-grow-1"><b>Resumen</b><small>1 informe</small></span>
+                        <i class="bi bi-arrow-right flecha"></i>
+                    </a>
+                    <a href="clientes.html" class="fila">
+                        <span class="mono-ini color-s3"><i class="bi bi-people"></i></span>
+                        <span class="flex-grow-1"><b>Clientes y contratos</b><small>5 informes</small></span>
+                        <i class="bi bi-arrow-right flecha"></i>
+                    </a>
+                    <a href="operaciones.html" class="fila">
+                        <span class="mono-ini color-s4"><i class="bi bi-lightning-charge"></i></span>
+                        <span class="flex-grow-1"><b>Operaciones</b><small>5 informes</small></span>
+                        <i class="bi bi-arrow-right flecha"></i>
+                    </a>
+                </div>
+                <a href="inicio.html" class="btn btn-azul w-100 py-2"><i class="bi bi-grid-3x3-gap me-2"></i>Volver al menú principal</a>
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- Ventanas con el detalle de cada informe (componente Modal de Bootstrap) -->
+    <div class="modal fade" id="detalle-0" tabindex="-1" aria-labelledby="detalle-0-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header encabezado-modal">
+                    <div>
+                        <p class="eyebrow mb-1">Cobros y mora</p>
+                        <h2 class="modal-title titulo-serif h4 mb-0" id="detalle-0-titulo">Tablero de Cobros</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-6">Muestra los cobros del mes por oficina comercial y canal de pago, comparados con la meta.</p>
+                    <table class="table tabla-indicadores mb-3">
+                        <thead><tr><th>Indicador</th><th class="text-end">Valor de ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Cobros por oficina</td><td class="text-end mono">12 oficinas</td></tr>
+                            <tr><td>Cobros por canal de pago</td><td class="text-end mono">Oficinas 45% · Bancos 35% · Digital 20%</td></tr>
+                            <tr><td>Avance contra la meta</td><td class="text-end mono">97%</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>Datos ficticios con fines académicos. El informe real se consulta en Power BI Service con el usuario de la empresa.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="consulta.html?seccion=cobros" class="btn btn-dorado">Solicitar información</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detalle-1" tabindex="-1" aria-labelledby="detalle-1-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header encabezado-modal">
+                    <div>
+                        <p class="eyebrow mb-1">Cobros y mora</p>
+                        <h2 class="modal-title titulo-serif h4 mb-0" id="detalle-1-titulo">Cobros Comparativo Mes-Año</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-6">Compara los cobros del mes actual con el mismo mes del año anterior para ver el crecimiento.</p>
+                    <table class="table tabla-indicadores mb-3">
+                        <thead><tr><th>Indicador</th><th class="text-end">Valor de ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Cobros del mes</td><td class="text-end mono">RD$ 2,850 MM</td></tr>
+                            <tr><td>Cobros del mismo mes del año anterior</td><td class="text-end mono">RD$ 2,700 MM</td></tr>
+                            <tr><td>Variación absoluta y porcentual</td><td class="text-end mono">+RD$ 150 MM (+5.6%)</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>Datos ficticios con fines académicos. El informe real se consulta en Power BI Service con el usuario de la empresa.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="consulta.html?seccion=cobros" class="btn btn-dorado">Solicitar información</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detalle-2" tabindex="-1" aria-labelledby="detalle-2-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header encabezado-modal">
+                    <div>
+                        <p class="eyebrow mb-1">Cobros y mora</p>
+                        <h2 class="modal-title titulo-serif h4 mb-0" id="detalle-2-titulo">Cobro de Mora por Rango de Facturas Vencidas</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-6">Mide cuánto se recupera de la deuda según la cantidad de facturas vencidas que tiene el cliente.</p>
+                    <table class="table tabla-indicadores mb-3">
+                        <thead><tr><th>Indicador</th><th class="text-end">Valor de ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Deuda por rango de facturas vencidas</td><td class="text-end mono">1 · 2-3 · 4-6 · más de 6 facturas</td></tr>
+                            <tr><td>Monto recuperado</td><td class="text-end mono">RD$ 180 MM</td></tr>
+                            <tr><td>Porcentaje de recuperación</td><td class="text-end mono">22%</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>Datos ficticios con fines académicos. El informe real se consulta en Power BI Service con el usuario de la empresa.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="consulta.html?seccion=cobros" class="btn btn-dorado">Solicitar información</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detalle-3" tabindex="-1" aria-labelledby="detalle-3-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header encabezado-modal">
+                    <div>
+                        <p class="eyebrow mb-1">Cobros y mora</p>
+                        <h2 class="modal-title titulo-serif h4 mb-0" id="detalle-3-titulo">Evolutivo Cobro de Mora por Rango</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-6">Muestra mes a mes la evolución de la recuperación de mora por rango de facturas vencidas.</p>
+                    <table class="table tabla-indicadores mb-3">
+                        <thead><tr><th>Indicador</th><th class="text-end">Valor de ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tendencia mensual de recuperación</td><td class="text-end mono">Últimos 12 meses</td></tr>
+                            <tr><td>Comparación entre rangos</td><td class="text-end mono">4 rangos</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>Datos ficticios con fines académicos. El informe real se consulta en Power BI Service con el usuario de la empresa.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="consulta.html?seccion=cobros" class="btn btn-dorado">Solicitar información</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detalle-4" tabindex="-1" aria-labelledby="detalle-4-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header encabezado-modal">
+                    <div>
+                        <p class="eyebrow mb-1">Cobros y mora</p>
+                        <h2 class="modal-title titulo-serif h4 mb-0" id="detalle-4-titulo">Seguimiento Gestión de Cobros Cartera</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-6">Da seguimiento a las acciones de cobro sobre la cartera: avisos, cortes y acuerdos de pago.</p>
+                    <table class="table tabla-indicadores mb-3">
+                        <thead><tr><th>Indicador</th><th class="text-end">Valor de ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Acciones de cobro realizadas</td><td class="text-end mono">60,000</td></tr>
+                            <tr><td>Clientes gestionados</td><td class="text-end mono">45,000</td></tr>
+                            <tr><td>Resultado de la gestión</td><td class="text-end mono">38% pagó o firmó acuerdo</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>Datos ficticios con fines académicos. El informe real se consulta en Power BI Service con el usuario de la empresa.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="consulta.html?seccion=cobros" class="btn btn-dorado">Solicitar información</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detalle-5" tabindex="-1" aria-labelledby="detalle-5-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header encabezado-modal">
+                    <div>
+                        <p class="eyebrow mb-1">Cobros y mora</p>
+                        <h2 class="modal-title titulo-serif h4 mb-0" id="detalle-5-titulo">Modelo Prepagos Facturados</h2>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-6">Analiza a los clientes con medidor prepago: sus recargas y la energía facturada.</p>
+                    <table class="table tabla-indicadores mb-3">
+                        <thead><tr><th>Indicador</th><th class="text-end">Valor de ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Clientes prepago</td><td class="text-end mono">150,000</td></tr>
+                            <tr><td>Recargas del período</td><td class="text-end mono">RD$ 400 MM</td></tr>
+                            <tr><td>Energía facturada prepago</td><td class="text-end mono">35 GWh</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>Datos ficticios con fines académicos. El informe real se consulta en Power BI Service con el usuario de la empresa.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="consulta.html?seccion=cobros" class="btn btn-dorado">Solicitar información</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="pie">
+        <div class="container d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="img/logo.png" alt="EDEEste" class="pie-logo">
+                <span class="lema">Energía que suma</span>
+            </div>
+            <p class="mb-0 small text-center">Control de Gestión Comercial &middot; Isaias Luna De Los Santos - 100517958 &middot; &copy; <span id="anio"></span></p>
+            <a href="inicio.html" class="btn btn-sm btn-borde-claro"><i class="bi bi-grid-3x3-gap me-1"></i>Volver al menú principal</a>
+        </div>
+    </footer>
+
+    <!-- Botón "Volver arriba" -->
+    <button id="btn-arriba" class="btn btn-dorado rounded-circle shadow btn-arriba" type="button"
+        data-bs-toggle="tooltip" data-bs-placement="left" title="Volver arriba" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap 5 (JavaScript) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript propio -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

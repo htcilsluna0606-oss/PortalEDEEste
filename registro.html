@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Portal de Indicadores Comerciales EDEEste</title>
+    <!-- Bootstrap 5 (CSS) e iconos de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos propia (después de Bootstrap para personalizarlo) -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Nota: esta página NO carga sesion.js, porque se usa antes de tener sesión -->
+</head>
+
+<body data-pagina="registro">
+
+    <main class="login">
+        <!-- Lado izquierdo: foto y mensaje institucional (igual que el login) -->
+        <section class="login-foto d-none d-lg-flex">
+            <div>
+                <img src="img/logo.png" alt="EDEEste" class="login-logo">
+                <p class="eyebrow mt-4">Informes de gestión</p>
+                <h1 class="titulo-serif display-5 text-white">Dirección Comercial</h1>
+                <div class="regla"></div>
+                <p class="text-white-50 fs-5 mb-0">Portal de Indicadores Comerciales</p>
+            </div>
+            <p class="lema fs-4 mb-0">Diseñado por: Isaias Luna</p>
+        </section>
+
+        <!-- Lado derecho: formulario de registro -->
+        <section class="login-panel">
+            <article class="login-caja">
+                <span class="logo d-lg-none mb-4"><img src="img/logo.png" alt="EDEEste"></span>
+                <p class="eyebrow eyebrow-oscuro">Registro de usuario</p>
+                <h2 class="titulo-serif h2 mb-1">Crear cuenta</h2>
+                <p class="text-secondary mb-4">Complete sus datos para crear su usuario y contraseña.</p>
+
+                <!-- Mensaje de éxito (lo muestra JavaScript) -->
+                <div id="registro-exito" class="alert alert-success py-2 small d-none" role="alert">
+                    <i class="bi bi-check-circle me-1"></i><span></span>
+                </div>
+
+                <form id="form-registro" novalidate>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="reg-nombre" placeholder="Nombre completo" autocomplete="name">
+                        <label for="reg-nombre"><i class="bi bi-person-vcard me-1"></i>Nombre completo</label>
+                        <div class="invalid-feedback" id="error-reg-nombre"></div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="reg-correo" placeholder="Correo electrónico" autocomplete="email">
+                        <label for="reg-correo"><i class="bi bi-envelope me-1"></i>Correo electrónico</label>
+                        <div class="invalid-feedback" id="error-reg-correo"></div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="reg-usuario" placeholder="Usuario" autocomplete="username">
+                        <label for="reg-usuario"><i class="bi bi-person me-1"></i>Usuario</label>
+                        <div class="invalid-feedback" id="error-reg-usuario"></div>
+                        <div class="form-text">De 4 a 20 caracteres: letras, números, punto o guion bajo.</div>
+                    </div>
+
+                    <div class="input-group has-validation mb-1">
+                        <div class="form-floating">
+                            <input type="password" class="form-control" id="reg-clave" placeholder="Contraseña" autocomplete="new-password">
+                            <label for="reg-clave"><i class="bi bi-lock me-1"></i>Contraseña</label>
+                        </div>
+                        <button class="btn btn-outline-secondary px-3 ver-clave" type="button" data-objetivo="reg-clave" data-bs-toggle="tooltip" title="Mostrar contraseña" aria-label="Mostrar contraseña">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <div class="invalid-feedback" id="error-reg-clave"></div>
+                    </div>
+                    <!-- Medidor de seguridad de la contraseña (componente Progress de Bootstrap) -->
+                    <div class="progress mb-1" role="progressbar" aria-label="Seguridad de la contraseña" style="height: 6px;">
+                        <div class="progress-bar" id="barra-clave" style="width: 0%"></div>
+                    </div>
+                    <div class="form-text mb-3" id="texto-clave">Mínimo 8 caracteres, con mayúscula, minúscula y número.</div>
+
+                    <div class="input-group has-validation mb-3">
+                        <div class="form-floating">
+                            <input type="password" class="form-control" id="reg-clave2" placeholder="Confirmar contraseña" autocomplete="new-password">
+                            <label for="reg-clave2"><i class="bi bi-lock-fill me-1"></i>Confirmar contraseña</label>
+                        </div>
+                        <button class="btn btn-outline-secondary px-3 ver-clave" type="button" data-objetivo="reg-clave2" data-bs-toggle="tooltip" title="Mostrar contraseña" aria-label="Mostrar contraseña">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <div class="invalid-feedback" id="error-reg-clave2"></div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="reg-acepto">
+                        <label class="form-check-label" for="reg-acepto">Acepto usar el portal solo con fines académicos</label>
+                        <div class="invalid-feedback" id="error-reg-acepto"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-dorado btn-lg w-100" id="btn-registrar">
+                        Crear cuenta <i class="bi bi-person-plus ms-1"></i>
+                    </button>
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                    ¿Ya tiene una cuenta? <a href="index.html" class="fw-semibold">Iniciar sesión</a>
+                </p>
+
+                <!-- Aviso de proyecto académico -->
+                <footer class="small text-secondary mt-4">
+                    Proyecto académico de Informática (UASD). No es un sitio oficial de EDEEste.
+                </footer>
+            </article>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 (JavaScript) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript del registro -->
+    <script src="js/registro.js"></script>
+</body>
+
+</html>

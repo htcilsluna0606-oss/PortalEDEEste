@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Portal de Indicadores Comerciales EDEEste</title>
+    <!-- Bootstrap 5 (CSS) e iconos de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos propia (después de Bootstrap para personalizarlo) -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Revisa si hay una sesión iniciada -->
+    <script src="js/sesion.js"></script>
+</head>
+
+<body data-pagina="login">
+
+    <main class="login">
+        <!-- Lado izquierdo: foto y mensaje institucional -->
+        <section class="login-foto d-none d-lg-flex">
+            <div>
+                <img src="img/logo.png" alt="EDEEste" class="login-logo">
+                <p class="eyebrow mt-4">Informes de gestión</p>
+                <h1 class="titulo-serif display-5 text-white">Dirección Comercial</h1>
+                <div class="regla"></div>
+                <p class="text-white-50 fs-5 mb-0">Portal de Indicadores Comerciales</p>
+            </div>
+            <p class="lema fs-4 mb-0">Diseñado por: Isaias Luna</p>
+        </section>
+
+        <!-- Lado derecho: formulario -->
+        <section class="login-panel">
+            <article class="login-caja">
+                <span class="logo d-lg-none mb-4"><img src="img/logo.png" alt="EDEEste"></span>
+                <p class="eyebrow eyebrow-oscuro">Acceso al portal</p>
+                <h2 class="titulo-serif h2 mb-1">Iniciar sesión</h2>
+                <p class="text-secondary mb-4">Ingrese con su usuario para ver los informes comerciales.</p>
+
+                <!-- Mensaje de cuenta creada (lo muestra js/registro.js) -->
+                <div id="login-exito" class="alert alert-success py-2 small d-none" role="alert">
+                    <i class="bi bi-check-circle me-1"></i><span></span>
+                </div>
+
+                <!-- Mensaje de error (lo muestra JavaScript) -->
+                <div id="login-error" class="alert alert-danger py-2 small d-none" role="alert">
+                    <i class="bi bi-exclamation-triangle me-1"></i><span></span>
+                </div>
+
+                <form id="form-login" novalidate>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="usuario" placeholder="Usuario" autocomplete="username">
+                        <label for="usuario"><i class="bi bi-person me-1"></i>Usuario</label>
+                    </div>
+                    <div class="input-group mb-3">
+                        <div class="form-floating">
+                            <input type="password" class="form-control" id="clave" placeholder="Contraseña" autocomplete="current-password">
+                            <label for="clave"><i class="bi bi-lock me-1"></i>Contraseña</label>
+                        </div>
+                        <button class="btn btn-outline-secondary px-3" type="button" id="ver-clave" data-bs-toggle="tooltip" title="Mostrar contraseña" aria-label="Mostrar contraseña">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="recordar">
+                        <label class="form-check-label" for="recordar">Recordarme en este equipo</label>
+                    </div>
+                    <button type="submit" class="btn btn-dorado btn-lg w-100" id="btn-entrar">
+                        Entrar <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </form>
+
+                <!-- Enlace al registro de usuario -->
+                <p class="text-center mt-3 mb-0">
+                    ¿No tiene cuenta? <a href="registro.html" class="fw-semibold">Crear cuenta</a>
+                </p>
+
+                <div class="usuarios-prueba mt-4">
+                    <p class="etiqueta mb-1">Usuarios de prueba</p>
+                    <p class="mb-0 mono">admin / Edeeste2026<br>consulta / Consulta2026</p>
+                </div>
+
+                <!-- Aviso de proyecto académico -->
+                <footer class="small text-secondary mt-4">
+                    Proyecto académico de Informática (UASD). No es un sitio oficial de EDEEste.
+                </footer>
+            </article>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 (JavaScript) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Registro de usuarios (va antes de script.js para que el login pueda usar buscarUsuarioRegistrado) -->
+    <script src="js/registro.js"></script>
+    <!-- JavaScript propio -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

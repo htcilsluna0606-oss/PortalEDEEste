@@ -1,0 +1,16 @@
+PORTAL EDEESTE - CON REGISTRO DE USUARIO
+
+Cómo usar esta carpeta:
+1. Copie dentro de la carpeta "css" su archivo estilos.css.
+2. Copie dentro de la carpeta "img" su logo.png y sus fotos.
+3. Abra index.html en el navegador.
+
+Archivos nuevos o cambiados:
+- registro.html   (nuevo: formulario para crear cuenta)
+- index.html      (cambiado: enlace "Crear cuenta")
+- js/registro.js  (nuevo: guarda los usuarios)
+- js/script.js    (reemplazado: el login acepta usuarios registrados)
+- js/sesion.js    (reemplazado: deja abrir registro.html sin sesión)
+- bienvenida.html (nuevo: se muestra después de iniciar sesión)
+
+Usuarios de prueba: admin / Edeeste2026  y  consulta / Consulta2026
